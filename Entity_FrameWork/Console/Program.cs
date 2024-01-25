@@ -5,6 +5,7 @@ using Entities;
 
 Console.WriteLine("Hello, World!");
 
+/*
 using (var context = new LibraryContext())
 {
     context.BookEntities.AddRange(
@@ -25,4 +26,16 @@ using (var context = new LibraryContext())
     
     
     
+}
+
+*/
+
+using (var context = new LibraryContext())
+{
+    var books = context.BookEntities;
+
+    foreach (var book in books)
+    {
+        Console.WriteLine($"{book.Author} - {book.Title} - {book.Isbn}");
+    }
 }
