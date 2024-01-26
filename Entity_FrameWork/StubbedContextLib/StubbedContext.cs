@@ -5,6 +5,9 @@ using Microsoft.EntityFrameworkCore.Infrastructure;
 namespace StubbedContextLib;
 public class StubbedContext
 {
+    
+    // Fonction permettant l'ajout de livre 
+    // Retourne une liste de livre
     public List<BookEntity> booksStub()
     {
         List<BookEntity> myBooksEntities = new List<BookEntity>();

@@ -95,7 +95,7 @@ using (var context = new LibraryContext())
 }
 */
 
-
+// Permet de lister tout les livres de la bd
 using (var context = new LibraryContext())
 {
     var books = context.BookEntity;
