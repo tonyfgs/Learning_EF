@@ -36,7 +36,7 @@ namespace DbContextLib.Migrations
 
                     b.HasKey("Id");
 
-                    b.ToTable("BookEntities");
+                    b.ToTable("BookEntity");
                 });
 #pragma warning restore 612, 618
         }

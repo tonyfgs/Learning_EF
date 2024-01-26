@@ -20,6 +20,7 @@
 
     <ItemGroup>
       <ProjectReference Include="..\DbContextLib\DbContextLib.csproj" />
+      <ProjectReference Include="..\StubbedContextLib\StubbedContextLib.csproj" />
     </ItemGroup>
 
 </Project>

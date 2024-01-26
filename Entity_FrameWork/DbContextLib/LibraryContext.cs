@@ -6,8 +6,8 @@ namespace DbContextLib;
 public class LibraryContext : DbContext
 {
     
-    public DbSet<BookEntity> BookEntities { get; set; }
+    public DbSet<BookEntity> BookEntity { get; set; }
     
     protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
-        => optionsBuilder.UseSqlite($"Data Source=TestStubEF.Books.db");
+        => optionsBuilder.UseSqlite($"Data Source=Entity_FrameWork.Books.db");
 }
