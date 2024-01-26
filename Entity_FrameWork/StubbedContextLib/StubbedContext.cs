@@ -6,7 +6,7 @@ namespace StubbedContextLib;
 public class StubbedContext
 {
     
-    // Fonction permettant l'ajout de livre 
+    // Fonction permettant l'ajout de livre dans le Stub afin d'être ajouté en bd
     // Retourne une liste de livre
     public List<BookEntity> booksStub()
     {
