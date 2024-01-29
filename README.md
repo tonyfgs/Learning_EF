@@ -13,7 +13,7 @@
 ## Structure du Projet
 Chaque partie du projet est associée à une branche distincte dans ce dépôt. Vous pouvez passer d'une partie à l'autre en changeant de branche. Une fois la partie finie elle se sera merge sur la branche master.
 
-- [ ] Partie 1 - `part1`
+- [x] Partie 1 - `part1`
   - Entité, initialisation des données, tests en console.
 - [ ] Partie 2 - `part2`
   - *
