@@ -99,10 +99,10 @@ using (var context = new LibraryContext())
 using (var context = new LibraryContext())
 {
     var books = context.BookEntity;
-
     foreach (var book in books)
     {
         Console.WriteLine($"{book.Author} - {book.Title} - {book.Isbn}");
     }
     
 }
+
