@@ -9,4 +9,8 @@ public class BookEntity
     public string Author { get; set; }
     
     public string Isbn { get; set; }
+    
+    public long? PersonEntityId { get; set; } = null!;
+
+    public PersonEntity PersonEntity { get; set; } = null!;
 }
