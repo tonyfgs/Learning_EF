@@ -33,7 +33,6 @@ void listPerson()
 
 // Permet de lister tout les personnes de la bd
 
-listLivre();
 
 //Ajouter un livre à la bd
 /*
@@ -150,4 +149,6 @@ using (var context = new LibraryContext())
         context.SaveChanges();
     }
     */
+
 listLivre();
+listPerson();
