@@ -10,7 +10,7 @@ public class BookEntity
     
     public string Isbn { get; set; }
     
-    public long? PersonEntityId { get; set; } = null!;
+    public long? PersonEntityId { get; set; }
 
     public PersonEntity PersonEntity { get; set; } = null!;
 }

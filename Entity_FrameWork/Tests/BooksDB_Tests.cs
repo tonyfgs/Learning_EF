@@ -83,6 +83,8 @@ public class BooksDB_Tests
             string chefdoeuvre = "Les Misérables";
             Assert.Equal(2,context.BookEntity.Count(b => b.Author.Equals(aut)));
             Assert.Equal(1,context.BookEntity.Count(b => b.Title.Equals(abération)));
+            Assert.Equal(0,context.BookEntity.Count(b => b.Title.Equals(chefdoeuvre)));
+
         }
         
     }
@@ -100,12 +102,14 @@ public class BooksDB_Tests
         using (var context = new LibraryContext(options))
         {
             context.Database.EnsureCreated();
-            
-            
+
+
             BookEntity book1 = new BookEntity { Title = "Les Misérables", Author = "Victor Hugo", Isbn = "123456789" };
-            BookEntity book2 = new BookEntity { Title = "Demain des l'aube", Author = "Victor Hugo", Isbn = "123456789" };
-            BookEntity book3 = new BookEntity { Title = "La nuit des temps", Author = "René Barjavel", Isbn = "123456789" };
-            
+            BookEntity book2 = new BookEntity
+                { Title = "Demain des l'aube", Author = "Victor Hugo", Isbn = "123456789" };
+            BookEntity book3 = new BookEntity
+                { Title = "La nuit des temps", Author = "René Barjavel", Isbn = "123456789" };
+
             context.BookEntity.Add(book1);
             context.BookEntity.Add(book2);
             context.BookEntity.Add(book3);
@@ -115,9 +119,14 @@ public class BooksDB_Tests
 
         using (var context = new LibraryContext(options))
         {
-            
+            var books = context.BookEntity.Where(b => b.Title.Equals("Les Misérables"));
+            context.Remove(books.First());
+            context.SaveChanges();
+            string aut = "Victor Hugo";
+            string chefdoeuvre = "Les Misérables";
+            Assert.Equal(1,context.BookEntity.Count(b => b.Author.Equals(aut)));
+            Assert.Equal(0,context.BookEntity.Count(b => b.Title.Equals(chefdoeuvre)));
+
         }
-        
-        
     }
 }
