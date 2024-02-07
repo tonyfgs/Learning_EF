@@ -106,7 +106,7 @@ public class PersonsDB_Tests
     }
 
     [Fact]
-    public void Borrow_Book()
+    public void Borrow_Test()
     {
         
         var connection = new SqliteConnection("DataSource=:memory:");
@@ -146,7 +146,6 @@ public class PersonsDB_Tests
             context.SaveChanges();
             Assert.Equal(2, context.BookEntity.Count(b => b.PersonEntityId.Equals(null)));
             //Assert.Equal(1 , context.BookEntity.Count(b => b.PersonEntityId.Equals(2)));
-
         }
     }
 
