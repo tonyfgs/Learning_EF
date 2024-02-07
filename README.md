@@ -17,7 +17,7 @@ Chaque partie du projet est associée à une branche distincte dans ce dépôt. 
   - Entité, initialisation des données, tests en console.
 - [x] Partie 2 - `part2`
   - One to Many - Migration - Tests Acces données
-- [ ] Partie 3 - `part3`
+- [x] Partie 3 - `part3`
   - Tests unitaires
 - [ ] Partie 4 - `part4`
   - *
