@@ -33,8 +33,8 @@ public class PersonsDB_Tests
             
             context.SaveChanges();
             
-            Assert.Equal(4, context.PersonEntity.Count());
-            Assert.Equal("Michel", context.PersonEntity.First().FirstName );
+            Assert.Equal(4, context.PersonsSet.Count());
+            Assert.Equal("Michel", context.PersonsSet.First().FirstName );
         }
     }
 
@@ -62,13 +62,13 @@ public class PersonsDB_Tests
             
             context.SaveChanges();
 
-            var person = context.PersonEntity.First(p => p.FirstName.Equals("Lucie"));
+            var person = context.PersonsSet.First(p => p.FirstName.Equals("Lucie"));
             person.FirstName = "Lucy";
             context.SaveChanges();
             string persRemove = "Lucie";
             string persNew = "Lucy";
-            Assert.Equal(0, context.PersonEntity.Count(p => p.FirstName.Equals(persRemove)));
-            Assert.Equal(1, context.PersonEntity.Count(p => p.FirstName.Equals(persNew)));
+            Assert.Equal(0, context.PersonsSet.Count(p => p.FirstName.Equals(persRemove)));
+            Assert.Equal(1, context.PersonsSet.Count(p => p.FirstName.Equals(persNew)));
         }
     }
 
@@ -96,12 +96,12 @@ public class PersonsDB_Tests
             
             context.SaveChanges();
 
-            var person = context.PersonEntity.First(p => p.FirstName.Equals("Michel"));
+            var person = context.PersonsSet.First(p => p.FirstName.Equals("Michel"));
             context.Remove(person);
             context.SaveChanges();
             string persRemove = "Michel";
-            Assert.Equal(3, context.PersonEntity.Count());
-            Assert.Equal(0, context.PersonEntity.Count(p => p.FirstName.Equals(persRemove)));
+            Assert.Equal(3, context.PersonsSet.Count());
+            Assert.Equal(0, context.PersonsSet.Count(p => p.FirstName.Equals(persRemove)));
         }
     }
 
@@ -129,22 +129,22 @@ public class PersonsDB_Tests
             BookEntity book3 = new BookEntity
                 { Title = "La nuit des temps", Author = "René Barjavel", Isbn = "123456789" };
 
-            context.BookEntity.Add(book1);
-            context.BookEntity.Add(book2);
-            context.BookEntity.Add(book3);
-            context.PersonEntity.Add(p1);
-            context.PersonEntity.Add(p2);
-            context.PersonEntity.Add(p3);
-            context.PersonEntity.Add(p4);
+            context.BooksSet.Add(book1);
+            context.BooksSet.Add(book2);
+            context.BooksSet.Add(book3);
+            context.PersonsSet.Add(p1);
+            context.PersonsSet.Add(p2);
+            context.PersonsSet.Add(p3);
+            context.PersonsSet.Add(p4);
 
             context.SaveChanges();
 
-            Assert.Equal(3, context.BookEntity.Count(b => b.PersonEntityId.Equals(null)));
+            Assert.Equal(3, context.BooksSet.Count(b => b.PersonEntityId.Equals(null)));
 
-            var book = context.BookEntity.First(b => b.Title.Equals("La nuit des temps"));
+            var book = context.BooksSet.First(b => b.Title.Equals("La nuit des temps"));
             book.PersonEntityId = 2;
             context.SaveChanges();
-            Assert.Equal(2, context.BookEntity.Count(b => b.PersonEntityId.Equals(null)));
+            Assert.Equal(2, context.BooksSet.Count(b => b.PersonEntityId.Equals(null)));
             //Assert.Equal(1 , context.BookEntity.Count(b => b.PersonEntityId.Equals(2)));
         }
     }
@@ -174,25 +174,25 @@ public class PersonsDB_Tests
             BookEntity book2 = new BookEntity { Title = "Demain des l'aube", Author = "Victor Hugo", Isbn = "123456789",  PersonEntityId = 5 };
             BookEntity book3 = new BookEntity { Title = "La nuit des temps", Author = "René Barjavel", Isbn = "123456789",  PersonEntityId = 4 };
 
-            context.BookEntity.Add(book1);
-            context.BookEntity.Add(book2);
-            context.BookEntity.Add(book3);
-            context.PersonEntity.Add(p1);
-            context.PersonEntity.Add(p2);
-            context.PersonEntity.Add(p3);
-            context.PersonEntity.Add(p4);
+            context.BooksSet.Add(book1);
+            context.BooksSet.Add(book2);
+            context.BooksSet.Add(book3);
+            context.PersonsSet.Add(p1);
+            context.PersonsSet.Add(p2);
+            context.PersonsSet.Add(p3);
+            context.PersonsSet.Add(p4);
 
             context.SaveChanges();
             
-            Assert.Equal(4, context.PersonEntity.Count());
+            Assert.Equal(4, context.PersonsSet.Count());
 
-            Assert.Equal(3, context.BookEntity.Count());
+            Assert.Equal(3, context.BooksSet.Count());
 
-            var lesMis = context.BookEntity.FirstOrDefault(b => b.Title == "Les Misérables");
+            var lesMis = context.BooksSet.FirstOrDefault(b => b.Title == "Les Misérables");
             Assert.NotNull(lesMis);
             Assert.Equal(2, lesMis.PersonEntityId);
 
-            var person = context.PersonEntity.FirstOrDefault(p => p.FirstName == "Ernest" && p.LastName == "Hemingway");
+            var person = context.PersonsSet.FirstOrDefault(p => p.FirstName == "Ernest" && p.LastName == "Hemingway");
             Assert.NotNull(person);
             Assert.Equal(5, person.Id);
         }

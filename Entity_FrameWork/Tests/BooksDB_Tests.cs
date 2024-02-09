@@ -26,18 +26,18 @@ public class BooksDB_Tests
             BookEntity book2 = new BookEntity { Title = "Demain des l'aube", Author = "Victor Hugo", Isbn = "123456789" };
             BookEntity book3 = new BookEntity { Title = "La nuit des temps", Author = "René Barjavel", Isbn = "123456789" };
             
-            context.BookEntity.Add(book1);
-            context.BookEntity.Add(book2);
-            context.BookEntity.Add(book3);
+            context.BooksSet.Add(book1);
+            context.BooksSet.Add(book2);
+            context.BooksSet.Add(book3);
 
             context.SaveChanges();
         }
         
         using (var context = new LibraryContext(options))
         {
-            Assert.Equal(3, context.BookEntity.Count());
-            Assert.Equal("Victor Hugo", context.BookEntity.First().Author); 
-            Assert.Equal("Les Misérables", context.BookEntity.First().Title);
+            Assert.Equal(3, context.BooksSet.Count());
+            Assert.Equal("Victor Hugo", context.BooksSet.First().Author); 
+            Assert.Equal("Les Misérables", context.BooksSet.First().Title);
         }
     }
 
@@ -60,9 +60,9 @@ public class BooksDB_Tests
             BookEntity book2 = new BookEntity { Title = "Demain des l'aube", Author = "Victor Hugo", Isbn = "123456789" };
             BookEntity book3 = new BookEntity { Title = "La nuit des temps", Author = "René Barjavel", Isbn = "123456789" };
             
-            context.BookEntity.Add(book1);
-            context.BookEntity.Add(book2);
-            context.BookEntity.Add(book3);
+            context.BooksSet.Add(book1);
+            context.BooksSet.Add(book2);
+            context.BooksSet.Add(book3);
 
             context.SaveChanges();
         }
@@ -71,7 +71,7 @@ public class BooksDB_Tests
         {
             string aut = "Victor Hugo";
 
-            var sorry = context.BookEntity.Where(b => b.Title.Equals("Les Misérables"));
+            var sorry = context.BooksSet.Where(b => b.Title.Equals("Les Misérables"));
             foreach (var book in sorry)
             {
                 book.Title = "Les Pas Misérables"; // Je suis désolé Monsieur Hugo
@@ -81,9 +81,9 @@ public class BooksDB_Tests
             context.SaveChanges();
             string abération = "Les Pas Misérables";
             string chefdoeuvre = "Les Misérables";
-            Assert.Equal(2,context.BookEntity.Count(b => b.Author.Equals(aut)));
-            Assert.Equal(1,context.BookEntity.Count(b => b.Title.Equals(abération)));
-            Assert.Equal(0,context.BookEntity.Count(b => b.Title.Equals(chefdoeuvre)));
+            Assert.Equal(2,context.BooksSet.Count(b => b.Author.Equals(aut)));
+            Assert.Equal(1,context.BooksSet.Count(b => b.Title.Equals(abération)));
+            Assert.Equal(0,context.BooksSet.Count(b => b.Title.Equals(chefdoeuvre)));
 
         }
         
@@ -110,22 +110,22 @@ public class BooksDB_Tests
             BookEntity book3 = new BookEntity
                 { Title = "La nuit des temps", Author = "René Barjavel", Isbn = "123456789" };
 
-            context.BookEntity.Add(book1);
-            context.BookEntity.Add(book2);
-            context.BookEntity.Add(book3);
+            context.BooksSet.Add(book1);
+            context.BooksSet.Add(book2);
+            context.BooksSet.Add(book3);
 
             context.SaveChanges();
         }
 
         using (var context = new LibraryContext(options))
         {
-            var books = context.BookEntity.Where(b => b.Title.Equals("Les Misérables"));
+            var books = context.BooksSet.Where(b => b.Title.Equals("Les Misérables"));
             context.Remove(books.First());
             context.SaveChanges();
             string aut = "Victor Hugo";
             string chefdoeuvre = "Les Misérables";
-            Assert.Equal(1,context.BookEntity.Count(b => b.Author.Equals(aut)));
-            Assert.Equal(0,context.BookEntity.Count(b => b.Title.Equals(chefdoeuvre)));
+            Assert.Equal(1,context.BooksSet.Count(b => b.Author.Equals(aut)));
+            Assert.Equal(0,context.BooksSet.Count(b => b.Title.Equals(chefdoeuvre)));
 
         }
     }

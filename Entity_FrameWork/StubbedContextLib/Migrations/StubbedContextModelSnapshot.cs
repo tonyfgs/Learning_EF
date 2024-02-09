@@ -42,7 +42,7 @@ namespace StubbedContextLib.Migrations
 
                     b.HasIndex("PersonEntityId");
 
-                    b.ToTable("BookEntity");
+                    b.ToTable("BooksSet");
 
                     b.HasData(
                         new
@@ -99,7 +99,7 @@ namespace StubbedContextLib.Migrations
 
                     b.HasKey("Id");
 
-                    b.ToTable("PersonEntity");
+                    b.ToTable("PersonsSet");
 
                     b.HasData(
                         new

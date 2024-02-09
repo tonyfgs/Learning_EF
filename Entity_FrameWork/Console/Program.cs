@@ -10,7 +10,7 @@ void listLivre()
 {
     using (var context = new LibraryContext())
     {
-        var books = context.BookEntity;
+        var books = context.BooksSet;
         foreach (var book in books)
         {
             Console.WriteLine($"{book.Author} - {book.Title} - {book.Isbn} - {book.PersonEntityId}");
@@ -22,7 +22,7 @@ void listPerson()
 {
     using (var context = new LibraryContext())
     {
-        var persons = context.PersonEntity;
+        var persons = context.PersonsSet;
         foreach (var person in persons)
         {
             Console.WriteLine($"{person.FirstName} - {person.LastName}");
