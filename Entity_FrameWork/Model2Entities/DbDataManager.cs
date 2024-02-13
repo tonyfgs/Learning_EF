@@ -12,7 +12,7 @@ public class DbDataMangers : IDataManager
         List<Book> books = new();
         using (var context = new LibraryContext(new DbContextOptions<LibraryContext>()))
         {
-            Task.Run((() =>
+            await Task.Run((() =>
                     {
                         switch (orderCriterium)
                         {
@@ -49,7 +49,7 @@ public class DbDataMangers : IDataManager
         List<Book> books = new();
         using (var context = new LibraryContext(new DbContextOptions<LibraryContext>()))
         {
-            Task.Run((() =>
+            await Task.Run((() =>
                     {
                         switch (orderCriterium)
                         {
@@ -90,7 +90,7 @@ public class DbDataMangers : IDataManager
 
         using (var context = new LibraryContext(new DbContextOptions<LibraryContext>()))
         {
-            Task.Run((() =>
+            await Task.Run((() =>
                 {
                     switch (orderCriterium)
                     {
@@ -131,7 +131,7 @@ public class DbDataMangers : IDataManager
         List<Book> books = new();
         using (var context = new LibraryContext( new DbContextOptions<LibraryContext>()))
         {
-            Task.Run((() =>
+            await Task.Run((() =>
             {
                 switch (orderCriterium)
                 {
@@ -183,7 +183,7 @@ public class DbDataMangers : IDataManager
 
     public async Task<Book> CreateBook(string title, string author, string isbn)
     {
-        BookEntity book;
+        BookEntity? book = null;
         using (var context = new LibraryContext(new DbContextOptions<LibraryContext>()))
         {
             book = new BookEntity { Title = title, Author = author, Isbn = isbn };

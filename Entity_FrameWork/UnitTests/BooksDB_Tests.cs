@@ -67,7 +67,7 @@ public class BooksDB_Tests
             context.SaveChanges();
         }
 
-        using (var context = new LibraryContext())
+        using (var context = new LibraryContext(options))
         {
             string aut = "Victor Hugo";
 

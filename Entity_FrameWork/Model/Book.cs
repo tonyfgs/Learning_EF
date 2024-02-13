@@ -1,6 +1,8 @@
+using System.Collections;
+
 namespace Model;
 
-public class Book
+public class Book : IEnumerable
 {
     public long Id { get; }
     
@@ -69,6 +71,10 @@ public class Book
         return HashCode.Combine(Id, Title, Author, Isbn);
 
     }
-    
-    
+
+
+    public IEnumerator GetEnumerator()
+    {
+        throw new NotImplementedException();
+    }
 }

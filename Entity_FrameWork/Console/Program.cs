@@ -1,9 +1,6 @@
 ﻿// See https://aka.ms/new-console-template for more information
 
 using DbContextLib;
-using Entities;
-using Microsoft.EntityFrameworkCore;
-using StubbedContextLib;
 
 // Permet de lister tout les livres de la bd
 void listLivre()
