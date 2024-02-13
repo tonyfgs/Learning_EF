@@ -12,64 +12,66 @@ class Program
         var context = new DbDataMangers();
         
         
-        //TestGetBooks(BookOrderCriteria.ByAuthor);
-        //TestGetBooksByTitle(BookOrderCriteria.None);
-        //TestGetBooksByAuthor(BookOrderCriteria.None);
-        //TestGetBooksByIsbn(BookOrderCriteria.None);
-        //TestCreateBook();
-        //TestUpdateBook();
-        //TestDeleteBook();
+        // Execution of testing methods 
+        
+        //await TestGetBooks(BookOrderCriteria.ByAuthor);
+        //await TestGetBooksByTitle(BookOrderCriteria.None);
+        //await TestGetBooksByAuthor(BookOrderCriteria.None);
+        //await TestGetBooksByIsbn(BookOrderCriteria.None);
+        // await TestCreateBook();
+        //await TestUpdateBook();
+        //await TestDeleteBook();
         
         // Test GetBookById method
-        void TestGetBooks(BookOrderCriteria orderCriteria)
+        async Task TestGetBooks(BookOrderCriteria orderCriteria)
         {
-            var books = context.GetBooks(0, 10, orderCriteria);
-            foreach (var book in books.Result) { Console.WriteLine(book); }
+            var books = await context.GetBooks(0, 10, orderCriteria);
+            foreach (var book in books) { Console.WriteLine(book); }
         }
         
-        // Test GetBooksByTitle method
-        void TestGetBooksByTitle(BookOrderCriteria orderCriteria)
+        // Test GetBooksByTitle method on title who contains "Le"
+        async Task TestGetBooksByTitle(BookOrderCriteria orderCriteria)
         {
-            var books = context.GetBooksByTitle("Le", 0, 10, orderCriteria);
-            foreach (var book in books.Result) { Console.WriteLine(book); }
+            var books = await context?.GetBooksByTitle("Le", 0, 10, orderCriteria)!;
+            foreach (var book in books) { Console.WriteLine(book); }
         }
         
-        // Test GetBooksByAuthor method
-        void TestGetBooksByAuthor(BookOrderCriteria orderCriteria)
+        // Test GetBooksByAuthor method on author "J.R.R. Tolkien"
+        async Task TestGetBooksByAuthor(BookOrderCriteria orderCriteria)
         {
-            var books = context.GetBooksByAuthor("J.R.R. Tolkien", 0, 10, orderCriteria);
-            foreach (var book in books.Result) { Console.WriteLine(book); }
+            var books = await context?.GetBooksByAuthor("J.R.R. Tolkien", 0, 10, orderCriteria)!;
+            foreach (var book in books) { Console.WriteLine(book); }
         }
         
-        // Test GetBooksByIsbn method
-        void TestGetBooksByIsbn(BookOrderCriteria orderCriteria)
+        // Test GetBooksByIsbn method on isbn "123456789"
+        async Task TestGetBooksByIsbn(BookOrderCriteria orderCriteria)
         {
-            var books = context.GetBooksByIsbn("123456789", 0, 10, orderCriteria);
-            foreach (var book in books.Result) { Console.WriteLine(book); }
+            var books = await context?.GetBooksByIsbn("123456789", 0, 10, orderCriteria)!;
+            foreach (var book in books) { Console.WriteLine(book); }
         }
     
-        // Test CreateBook method
-        void TestCreateBook()
+        // Test CreateBook method 
+        async Task TestCreateBook()
         {
-            var book = context.CreateBook("La rivière à l'envers", "Jean-Claude Mourlevat", "978-2-07-061236-2");
-            if (book.Result != null) { Console.WriteLine("Book Created Successfully"); }else { Console.WriteLine("Book Not Created"); }
-            TestGetBooks(BookOrderCriteria.None);
+            var book = await context.CreateBook("La rivière à l'envers", "Jean-Claude Mourlevat", "978-2-07-061236-2");
+            Console.WriteLine(book != null ? "Book Updated Successfully" : "Book Not Updated");
+            await TestGetBooks(BookOrderCriteria.None);
         }
         
-        // Test UpdateBook method
-        void TestUpdateBook()
+        // Test UpdateBook method on book id 7 on title becomes "La rivière à l'endroit"
+        async Task TestUpdateBook()
         {
-            var book = context.UpdateBook(1, "La rivière à l'endroit", "Jean-Claude Mourlevat", "978-2-07-061236-2");
-            if (book.Result != null) { Console.WriteLine("Book Updated Successfully"); }else { Console.WriteLine("Book Not Updated"); }
-            TestGetBooks(BookOrderCriteria.None);
+            var book = await context.UpdateBook(7, "La rivière à l'endroit", "Jean-Claude Mourlevat", "978-2-07-061236-2");
+            Console.WriteLine(book != null ? "Book Updated Successfully" : "Book Not Updated");
+            await TestGetBooks(BookOrderCriteria.None);
         }
         
-        // Test DeleteBook method
-        void TestDeleteBook()
+        // Test DeleteBook method on book id 7
+        async Task TestDeleteBook()
         {
-            var book = context.DeleteBook(1);
-            if (book.Result) { Console.WriteLine("Book Deleted Successfully"); }else { Console.WriteLine("Book Not Deleted"); }
-            TestGetBooks(BookOrderCriteria.None);
+            var book = await context.DeleteBook(7);
+            Console.WriteLine(book.Equals(true) ? "Book Delete Successfully" : "Book Not Delete");
+            await TestGetBooks(BookOrderCriteria.None);
         }
         
         
