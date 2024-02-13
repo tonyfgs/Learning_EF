@@ -14,8 +14,8 @@ public class LibraryContext : DbContext
         : base(options)
     { }
     
-    public DbSet<BookEntity> BookEntity { get; set; }
-    public DbSet<PersonEntity> PersonEntity { get; set; }
+    public DbSet<BookEntity> BooksSet { get; set; }
+    public DbSet<PersonEntity> PersonsSet { get; set; }
     
     protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
     {
@@ -24,4 +24,6 @@ public class LibraryContext : DbContext
             optionsBuilder.UseSqlite($"Data Source=Entity_FrameWork.Books.db");
         }
     }
+    
+
 }
