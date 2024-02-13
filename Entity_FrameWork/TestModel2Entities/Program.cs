@@ -14,7 +14,7 @@ class Program
         
         // Execution of testing methods 
         
-        //await TestGetBooks(BookOrderCriteria.ByAuthor);
+        await TestGetBooks(BookOrderCriteria.ByAuthor);
         //await TestGetBooksByTitle(BookOrderCriteria.None);
         //await TestGetBooksByAuthor(BookOrderCriteria.None);
         //await TestGetBooksByIsbn(BookOrderCriteria.None);
