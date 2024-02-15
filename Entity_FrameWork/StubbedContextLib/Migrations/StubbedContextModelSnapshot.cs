@@ -50,7 +50,7 @@ namespace StubbedContextLib.Migrations
                             Id = 1L,
                             Author = "J.R.R. Tolkien",
                             Isbn = "123456789",
-                            PersonEntityId = 1L,
+                            PersonEntityId = 5L,
                             Title = "The Hobbit"
                         },
                         new
@@ -58,6 +58,7 @@ namespace StubbedContextLib.Migrations
                             Id = 2L,
                             Author = "René Barjavel",
                             Isbn = "987654321",
+                            PersonEntityId = 2L,
                             Title = "La nuit des temps"
                         },
                         new
@@ -65,18 +66,19 @@ namespace StubbedContextLib.Migrations
                             Id = 3L,
                             Author = "J.R.R. Tolkien",
                             Isbn = "123456789",
+                            PersonEntityId = 4L,
                             Title = "Le seigneur des anneaux"
                         },
                         new
                         {
-                            Id = 5L,
+                            Id = 4L,
                             Author = "Antoine de Saint-Exupéry",
                             Isbn = "123456789",
                             Title = "Le petit prince"
                         },
                         new
                         {
-                            Id = 6L,
+                            Id = 5L,
                             Author = "Ernest Hemingway",
                             Isbn = "123456789",
                             Title = "Le Vieil Homme et la Mer"
@@ -116,19 +118,19 @@ namespace StubbedContextLib.Migrations
                         },
                         new
                         {
-                            Id = 4L,
+                            Id = 3L,
                             FirstName = "Antoine",
                             LastName = "de Saint-Exupéry"
                         },
                         new
                         {
-                            Id = 5L,
+                            Id = 4L,
                             FirstName = "Ernest",
                             LastName = "Hemingway"
                         },
                         new
                         {
-                            Id = 6L,
+                            Id = 5L,
                             FirstName = "Lucie",
                             LastName = "Goigoux"
                         });

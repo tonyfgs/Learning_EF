@@ -2,7 +2,7 @@ using System.Collections;
 
 namespace Model;
 
-public class Book : IEnumerable
+public class Book
 {
     public long Id { get; }
     
@@ -27,7 +27,8 @@ public class Book : IEnumerable
         set => _isbn = string.IsNullOrWhiteSpace(value) ? "" : value;
     }
     
-    public Book(long id, string title, string author, string isbn) : this(title, author, isbn)
+
+    public Book(long id, string title, string author, string isbn) : this(title, author, isbn )
     {
         Id = id;
     }
@@ -39,10 +40,12 @@ public class Book : IEnumerable
         Author = author;
         Isbn = isbn;
     }
-
+    
+    
+    
     public override string ToString()
     {
-        return $"(ID: {Id}, Title: {Title}, Author: {Author})";
+        return $"ID: {Id}, Title: {Title}, Author: {Author}";
     }
 
     public bool Equals(Book obj)
@@ -53,7 +56,7 @@ public class Book : IEnumerable
         }
         else 
         {
-            return Id == obj.Id;
+            return Id.Equals(obj.Id);
         }
     }
 
@@ -61,7 +64,7 @@ public class Book : IEnumerable
     {
         if (obj is Book book)
         {
-            return Id == book.Id && Title == book.Title && Author == book.Author && Isbn == book.Isbn;
+            return Id.Equals(book.Id) && Title.Equals(book.Title) && Author.Equals(book.Author) && Isbn.Equals(book.Isbn);
         }
         return false;
     }
@@ -71,10 +74,5 @@ public class Book : IEnumerable
         return HashCode.Combine(Id, Title, Author, Isbn);
 
     }
-
-
-    public IEnumerator GetEnumerator()
-    {
-        throw new NotImplementedException();
-    }
+    
 }

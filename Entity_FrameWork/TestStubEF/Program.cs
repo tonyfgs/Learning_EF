@@ -69,7 +69,7 @@ using (var context = new LibraryContext())
     foreach (var books in book)
     {
         context.BookEntity.Remove(books);
-        Console.WriteLine("Livre supprimé");
+        TestStubEF.WriteLine("Livre supprimé");
     }
     
     context.SaveChanges();
@@ -84,7 +84,7 @@ using (var context = new LibraryContext())
         FirstName = "Tony",
         LastName = "Fages"
     };
-    Console.WriteLine("Personne ajoutée à la bd");
+    TestStubEF.WriteLine("Personne ajoutée à la bd");
     context.PersonEntity.Add(person);
     context.SaveChanges();
 }
@@ -100,7 +100,7 @@ using (var context = new LibraryContext())
         person.FirstName = "Antoine";
         person.LastName = "Perrederie";
     }
-    Console.WriteLine("Personne modifiée");
+    TestStubEF.WriteLine("Personne modifiée");
     context.SaveChanges();
 }*/
 
@@ -112,7 +112,7 @@ using (var context = new LibraryContext())
         foreach (var person in perso)
         {
             context.PersonEntity.Remove(person);
-            Console.WriteLine("Personne supprimée");
+            TestStubEF.WriteLine("Personne supprimée");
         }
         context.SaveChanges();
     }
@@ -128,7 +128,7 @@ using (var context = new LibraryContext())
         {
             books.PersonEntityId = 6;
         }
-        Console.WriteLine("Livre ajouté à une personne");
+        TestStubEF.WriteLine("Livre ajouté à une personne");
         context.SaveChanges();
     }
 */
@@ -142,7 +142,7 @@ using (var context = new LibraryContext())
         {
             books.PersonEntityId = null;
         }
-        Console.WriteLine("Livre supprimé à une personne");
+        TestStubEF.WriteLine("Livre supprimé à une personne");
         context.SaveChanges();
     }
     */

@@ -18,7 +18,7 @@ public class StubbedContext() : LibraryContext()
             Title = "The Hobbit",
             Author = "J.R.R. Tolkien",
             Isbn = "123456789",
-            PersonEntityId = 1
+            PersonEntityId = 5
          },
          
          new BookEntity
@@ -26,7 +26,8 @@ public class StubbedContext() : LibraryContext()
             Id = 2,
             Title = "La nuit des temps",
             Author = "René Barjavel",
-            Isbn = "987654321"
+            Isbn = "987654321",
+            PersonEntityId = 2
 
          },
          new BookEntity
@@ -34,19 +35,19 @@ public class StubbedContext() : LibraryContext()
             Id = 3,
             Title = "Le seigneur des anneaux",
             Author = "J.R.R. Tolkien",
-            Isbn = "123456789"
-            
+            Isbn = "123456789",
+            PersonEntityId = 4
          },
          new BookEntity
             {
-               Id = 5,
+               Id = 4,
                Title = "Le petit prince",
                Author = "Antoine de Saint-Exupéry",
                Isbn = "123456789"
             },
          new BookEntity()
             {
-               Id = 6,
+               Id = 5,
                Title = "Le Vieil Homme et la Mer",
                Author = "Ernest Hemingway",
                Isbn = "123456789"
@@ -58,7 +59,7 @@ public class StubbedContext() : LibraryContext()
          {
             Id = 1,
             FirstName = "John",
-            LastName = "Doe"
+            LastName = "Doe",
          },
          new PersonEntity
          {
@@ -68,39 +69,25 @@ public class StubbedContext() : LibraryContext()
          },
          new PersonEntity
          {
-            Id = 4,
+            Id = 3,
             FirstName = "Antoine",
             LastName = "de Saint-Exupéry"
          },
          
          new PersonEntity
          {
-            Id = 5,
+            Id = 4,
             FirstName = "Ernest",
             LastName = "Hemingway"
          },
          new PersonEntity
             {
-               Id = 6,
+               Id = 5,
                FirstName = "Lucie",
-               LastName = "Goigoux"
+               LastName = "Goigoux",
             }
       );
       
-      // Configuration des identifiants lors de l'insertion d'une nouvelle personne.
-      modelBuilder.Entity<PersonEntity>()
-         .Property(p => p.Id)
-         .ValueGeneratedOnAdd();
-
-      modelBuilder.Entity<BookEntity>()
-         .Property(b => b.Id)
-         .ValueGeneratedOnAdd();
-
-      // Définition de la relation facultative un-à-plusieurs (one-to-many).
-      modelBuilder.Entity<PersonEntity>()
-         .HasMany(p => p.Books)
-         .WithOne(b => b.PersonEntity)
-         .HasForeignKey(t => t.PersonEntityId)
-         .IsRequired(false);
+      
    }
 }

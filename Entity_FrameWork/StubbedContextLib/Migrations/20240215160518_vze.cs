@@ -7,13 +7,13 @@
 namespace StubbedContextLib.Migrations
 {
     /// <inheritdoc />
-    public partial class edz : Migration
+    public partial class vze : Migration
     {
         /// <inheritdoc />
         protected override void Up(MigrationBuilder migrationBuilder)
         {
             migrationBuilder.CreateTable(
-                name: "PersonEntity",
+                name: "PersonsSet",
                 columns: table => new
                 {
                     Id = table.Column<long>(type: "INTEGER", nullable: false)
@@ -23,11 +23,11 @@ namespace StubbedContextLib.Migrations
                 },
                 constraints: table =>
                 {
-                    table.PrimaryKey("PK_PersonEntity", x => x.Id);
+                    table.PrimaryKey("PK_PersonsSet", x => x.Id);
                 });
 
             migrationBuilder.CreateTable(
-                name: "BookEntity",
+                name: "BooksSet",
                 columns: table => new
                 {
                     Id = table.Column<long>(type: "INTEGER", nullable: false)
@@ -39,45 +39,48 @@ namespace StubbedContextLib.Migrations
                 },
                 constraints: table =>
                 {
-                    table.PrimaryKey("PK_BookEntity", x => x.Id);
+                    table.PrimaryKey("PK_BooksSet", x => x.Id);
                     table.ForeignKey(
-                        name: "FK_BookEntity_PersonEntity_PersonEntityId",
+                        name: "FK_BooksSet_PersonsSet_PersonEntityId",
                         column: x => x.PersonEntityId,
-                        principalTable: "PersonEntity",
+                        principalTable: "PersonsSet",
                         principalColumn: "Id");
                 });
 
             migrationBuilder.InsertData(
-                table: "BookEntity",
+                table: "BooksSet",
                 columns: new[] { "Id", "Author", "Isbn", "PersonEntityId", "Title" },
                 values: new object[,]
                 {
-                    { 2L, "René Barjavel", "987654321", null, "La nuit des temps" },
-                    { 3L, "J.R.R. Tolkien", "123456789", null, "Le seigneur des anneaux" },
-                    { 5L, "Antoine de Saint-Exupéry", "123456789", null, "Le petit prince" },
-                    { 6L, "Ernest Hemingway", "123456789", null, "Le Vieil Homme et la Mer" }
+                    { 4L, "Antoine de Saint-Exupéry", "123456789", null, "Le petit prince" },
+                    { 5L, "Ernest Hemingway", "123456789", null, "Le Vieil Homme et la Mer" }
                 });
 
             migrationBuilder.InsertData(
-                table: "PersonEntity",
+                table: "PersonsSet",
                 columns: new[] { "Id", "FirstName", "LastName" },
                 values: new object[,]
                 {
                     { 1L, "John", "Doe" },
                     { 2L, "Michel", "Polnareff" },
-                    { 4L, "Antoine", "de Saint-Exupéry" },
-                    { 5L, "Ernest", "Hemingway" },
-                    { 6L, "Lucie", "Goigoux" }
+                    { 3L, "Antoine", "de Saint-Exupéry" },
+                    { 4L, "Ernest", "Hemingway" },
+                    { 5L, "Lucie", "Goigoux" }
                 });
 
             migrationBuilder.InsertData(
-                table: "BookEntity",
+                table: "BooksSet",
                 columns: new[] { "Id", "Author", "Isbn", "PersonEntityId", "Title" },
-                values: new object[] { 1L, "J.R.R. Tolkien", "123456789", 1L, "The Hobbit" });
+                values: new object[,]
+                {
+                    { 1L, "J.R.R. Tolkien", "123456789", 5L, "The Hobbit" },
+                    { 2L, "René Barjavel", "987654321", 2L, "La nuit des temps" },
+                    { 3L, "J.R.R. Tolkien", "123456789", 4L, "Le seigneur des anneaux" }
+                });
 
             migrationBuilder.CreateIndex(
-                name: "IX_BookEntity_PersonEntityId",
-                table: "BookEntity",
+                name: "IX_BooksSet_PersonEntityId",
+                table: "BooksSet",
                 column: "PersonEntityId");
         }
 
@@ -85,10 +88,10 @@ namespace StubbedContextLib.Migrations
         protected override void Down(MigrationBuilder migrationBuilder)
         {
             migrationBuilder.DropTable(
-                name: "BookEntity");
+                name: "BooksSet");
 
             migrationBuilder.DropTable(
-                name: "PersonEntity");
+                name: "PersonsSet");
         }
     }
 }
