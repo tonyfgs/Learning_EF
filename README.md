@@ -20,9 +20,9 @@ Chaque partie du projet est associée à une branche distincte dans ce dépôt. 
 - [x] Partie 3 - `part3`
   - Tests unitaires
 - [x] Partie 4 - `part4`
-  - Creation Model , fonction Model to Entities + Test console
-- [ ] Partie 5 - `part5`
-  - In Work
+  - Creation Model , fonction Model to Entities + Test consoles
+- [x] Partie 5 - `part5`
+  - One To Many in Model + Tests Consoles
 
 ## Installation et Configuration
 1. Clonez le dépôt : `git clone (https://codefirst.iut.uca.fr/git/tony.fages/Tp_Entity_FrameWork.git)`
